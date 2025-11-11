@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenida 💖</title>
+
+  <style>
+    /* ------------------------------
+       Paleta de colores y estilos
+    ------------------------------ */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f7e4ec, #d9e4f5);
+      color: #5a355d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #a85fa5;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      padding: 12px 20px;
+      border: 2px solid #d8a7cb;
+      border-radius: 30px;
+      font-size: 1rem;
+      outline: none;
+      width: 220px;
+      transition: 0.3s;
+      text-align: center;
+      color: #5a355d;
+      background: rgba(255,255,255,0.8);
+    }
+
+    input[type="text"]:focus {
+      box-shadow: 0 0 10px #d8a7cb;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #cfa8f0, #f1a7d2);
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(233, 166, 211, 0.5);
+    }
+
+    #mensaje {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      text-align: center;
+      transition: all 0.5s ease;
+    }
+
+    /* ------------------------------
+       Corazones flotando
+    ------------------------------ */
+    .corazon {
+      position: absolute;
+      color: #e0a4d5;
+      font-size: 24px;
+      animation: flotar 6s linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>💐 Hola, un gusto. </h1>
+  <div class="entrada">
+    <input type="text" id="nombre" placeholder="Escribe tu nombre..." autocomplete="off" />
+    <button onclick="verificarNombre()">Entrar</button>
+    <p id="mensaje"></p>
+  </div>
+
+  <script>
+    function verificarNombre() {
+      const nombre = document.getElementById("nombre").value.trim().toLowerCase();
+      const mensaje = document.getElementById("mensaje");
+      const normalizado = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      if (normalizado === "daniela daza") {
+        mensaje.textContent = "💖 Bienvenida, mi amor... 💖";
+        mensaje.style.color = "#ffffff";
+        lanzarCorazones();
+
+        setTimeout(() => {
+          window.location.href = "amor.html";
+        }, 2500);
+      } else {
+        mensaje.textContent = "💔 No estás autorizada para entrar 💔";
+        mensaje.style.color = "#7a4c8c";
+      }
+    }
+
+    // Animación de corazones flotando
+    function lanzarCorazones() {
+      for (let i = 0; i < 15; i++) {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.textContent = "💗";
+        corazon.style.left = Math.random() * window.innerWidth + "px";
+        corazon.style.animationDuration = 4 + Math.random() * 3 + "s";
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+          corazon.remove();
+        }, 6000);
+      }
+    }
+  </script>
+</body>
+</html>

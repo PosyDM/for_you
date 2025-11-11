@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti, mi hermosa Daniela 💖</title>
+  <style>
+    /* ======== ESTILO GENERAL ======== */
+/* ======== ESTILO GENERAL ======== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #fde8ea, #f4c9c1, #e3b8b4);
+  color: #4b3b3b;
+  overflow-x: hidden;
+  position: relative;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 245, 246, 0.8);
+  border-bottom: 2px solid #f4c9c1;
+  box-shadow: 0 4px 12px rgba(200, 138, 138, 0.15);
+  border-radius: 0 0 25px 25px;
+  z-index: 2;
+  position: relative;
+  backdrop-filter: blur(6px);
+}
+
+header h1 {
+  font-size: 2.3rem;
+  background: linear-gradient(135deg, #c88a8a, #e3b8b4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 8px rgba(200, 138, 138, 0.25);
+}
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ======== TARJETAS ======== */
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin: 25px 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #f6c1c7, #e6a1af);
+      color: white;
+      padding: 20px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .card-header:hover {
+      background: linear-gradient(135deg, #d96b83, #e094a8);
+    }
+
+    .card-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease;
+      padding: 0 20px;
+    }
+
+    .card.open .card-content {
+      max-height: 1000px;
+      padding: 20px;
+    }
+
+    /* ======== GALERÍAS ======== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    /* ======== CARTA ======== */
+    .carta {
+      background: #fff7f9;
+      border-radius: 15px;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+      padding: 25px 30px;
+      line-height: 1.8;
+      color: #444;
+      font-size: 1.1rem;
+    }
+
+    /* ======== TE AMO ======== */
+    .teamo {
+      text-align: center;
+      background: #fff0f5;
+      border-radius: 25px;
+      padding: 40px 20px;
+      box-shadow: 0 0 20px rgba(255,192,203,0.4);
+    }
+
+    .teamo h3 {
+      font-size: 2rem;
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+
+    .teamo p {
+      font-size: 1.3rem;
+      color: #ad1457;
+    }
+
+    /* ======== TULIPANES GIRANDO ======== */
+    .tulipan-rotando {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background-image: url('tulipan.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: girar 10s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg) translateY(0px); }
+      to { transform: rotate(360deg) translateY(10px); }
+    }
+
+    /* ======== VIDEO DECORADO ======== */
+    .video-marco {
+      text-align: center;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      padding: 20px;
+      position: relative;
+    }
+
+    .video-marco video {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .corazon-boton {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.5rem;
+      color: #e91e63;
+      background: white;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      line-height: 70px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
+      animation: palpitar 1.5s infinite;
+    }
+
+    @keyframes palpitar {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.2); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* ======== ETIQUETAS ======== */
+    .etiqueta {
+      position: fixed;
+      top: 40%;
+      width: 120px;
+      background: linear-gradient(135deg, #fadadd, #f6c4cd);
+      color: #b23a48;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      opacity: 0.85;
+      z-index: 3;
+    }
+
+    .etiqueta.left { left: 20px; transform: rotate(-10deg); }
+    .etiqueta.right { right: 20px; transform: rotate(10deg); }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 1.1rem;
+      background: white;
+      border-top: 1px solid #eee;
+      color: #777;
+      border-radius: 25px 25px 0 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tulipanes rotando -->
+  <div class="tulipan-rotando" style="top:15%; left:10%; animation-delay: 0s;"></div>
+  <div class="tulipan-rotando" style="bottom:20%; right:20%; animation-delay: 3s;"></div>
+  <div class="tulipan-rotando" style="top:60%; left:80%; animation-delay: 5s;"></div>
+
+  <!-- Etiquetas -->
+  <div class="etiqueta left">🌷 Mi niña</div>
+  <div class="etiqueta right">💌 Te amo</div>
+
+  <header>
+    <h1>💞 Esto es un poquito de toda nuestra aventura 💞</h1>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="card-header">Mi niña hermosa 💞</div>
+      <div class="card-content">
+        <div class="gallery">
+          <img src="dani1.jpeg" alt="Daniela niña">
+          <img src="dani4.jpeg" alt="Daniela niña">
+          <img src="dani5.jpeg" alt="Daniela niña">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">💑 Momentos contigo</div>
+      <div class="card-content">
+        <div class="gallery">
+          <img src="juntos.jpeg" alt="Nosotros">
+          <img src="juntos2.jpeg" alt="Nosotros">
+          <img src="mi.jpeg" alt="Nosotros">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN NUEVA: VIDEO -->
+<div class="card">
+  <div class="card-header">🎥 Momento random</div>
+  <div class="card-content">
+    <div class="video-marco" style="text-align:center; background:#fff8fb; border-radius:20px; box-shadow:0 0 20px rgba(0,0,0,0.1); padding:20px;">
+      <video autoplay muted loop playsinline style="width:60%; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+        <source src="vi.mp4" type="video/mp4">
+        Tu navegador no soporta el video 😢
+      </video>
+    </div>
+  </div>
+</div>
+
+
+    <div class="card">
+      <div class="card-header">💌 Mi carta para ti</div>
+      <div class="card-content">
+        <div class="carta">
+          <p>
+            Desde el primer día que te conocí, supe que había algo distinto en ti.  
+            Tus ojitos, tu risa, y esa forma tan tuya de hablar, sin filtros, sin máscaras…  
+            Me hacías sentir en casa.
+          </p>
+          <p>
+            Gracias por dejarme entrar poco a poco en tu corazón,  
+            por dejarme conocerte, y por hacerme sentir que pertenezco a tu mundo.
+          </p>
+          <p>
+            Eres una persona hermosa, por dentro y por fuera.  
+            Y este pequeño rincón es solo una forma de recordarte lo mucho que te quiero.
+          </p>
+          <p>
+            Cada palabra tuya me inspira, cada mirada me calma,  
+            y cada día a tu lado confirma lo que mi corazón ya sabe:  
+            que tú eres, sin duda, mi lugar favorito. 💗
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">💖 Shuuuu 💖</div>
+      <div class="card-content">
+        <div class="teamo">
+          <h3>Te amo 💞</h3>
+          <p>
+            El día de ayer me quedó resonando esa palabra: <em>“te amo”</em>.  
+            Y sé que por algo lo dices, porque viene del corazón.  
+            <br><br>
+            Ahora me toca a mí decirlo:  
+            <strong style="font-size:1.5rem;">TE AMO, DANIELA 💞</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    💐 Con amor infinito, de quien te adora cada día más 💐
+  </footer>
+
+  <script>
+    // Desplegar tarjetas
+    document.querySelectorAll('.card-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const card = header.parentElement;
+        card.classList.toggle('open');
+      });
+    });
+
+    // Reproducir video con botón corazón
+    const playHeart = document.getElementById('playHeart');
+    const video = document.getElementById('videoDaniela');
+    playHeart.addEventListener('click', () => {
+      playHeart.style.display = 'none';
+      video.play();
+    });
+  </script>
+</body>
+</html>
